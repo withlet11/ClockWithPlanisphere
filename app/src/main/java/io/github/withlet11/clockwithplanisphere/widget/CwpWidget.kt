@@ -43,6 +43,8 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.provideContent
 import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
+import io.github.withlet11.clockwithplanisphere.DEFAULT_LATITUDE
+import io.github.withlet11.clockwithplanisphere.DEFAULT_LONGITUDE
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -95,12 +97,12 @@ class CwpWidget : GlanceAppWidgetReceiver() {
                 context.getSharedPreferences("observation_position", Context.MODE_PRIVATE)
 
             try {
-                latitude = previous.getFloat("latitude", 0f).toDouble()
-                longitude = previous.getFloat("longitude", 0f).toDouble()
+                latitude = previous.getFloat("latitude", DEFAULT_LATITUDE.toFloat()).toDouble()
+                longitude = previous.getFloat("longitude", DEFAULT_LONGITUDE.toFloat()).toDouble()
                 isSouthernSky = previous.getBoolean("isSouthernSky", false)
             } catch (_: ClassCastException) {
-                latitude = 0.0
-                longitude = 0.0
+                latitude = DEFAULT_LATITUDE
+                longitude = DEFAULT_LONGITUDE
                 isSouthernSky = false
             }
             return Triple(latitude, longitude, isSouthernSky)
