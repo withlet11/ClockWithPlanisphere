@@ -33,6 +33,7 @@ android {
     defaultConfig {
         applicationId = "io.github.withlet11.skyclock"
         targetSdk = 37
+        compileSdkMinor = 1
         minSdk = 26
         versionCode = 19
         versionName = "7.0"
